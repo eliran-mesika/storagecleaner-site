@@ -1,2051 +1,381 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!doctype html>
+<html lang="en" dir="ltr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Storage Cleaner for iPhone — Review Duplicates &amp; Free Space</title>
     <meta
-        name="description"
-        content="Storage Cleaner uses on-device AI to help you review duplicate photos, similar shots, and large videos before deleting anything."
-    >
-    <meta name="apple-itunes-app" content="app-id=6761749597, app-argument=https://apps.apple.com/us/app/storagecleaner-safe-clean/id6761749597">
-    <meta property="og:title" content="Storage Cleaner for iPhone — Review Duplicates &amp; Free Space">
+      name="description"
+      content="Storage Cleaner uses on-device AI to help you review duplicate photos, similar shots, and large videos before deleting anything."
+    />
     <meta
-        property="og:description"
-        content="Review duplicate photos, similar shots, and large videos on your iPhone before cleanup."
-    >
-    <meta property="og:type" content="website">
-    <meta property="og:url" content="https://storagecleaner.mesikalabs.com/">
-    <meta property="og:image" content="https://storagecleaner.mesikalabs.com/assets/marketing/storagecleaner-chaos-hero-web.jpg">
-    <meta property="og:image:alt" content="StorageCleaner app shown on an iPhone during a busy storage cleanup moment">
-    <link rel="canonical" href="https://storagecleaner.mesikalabs.com/">
-    <link rel="icon" href="/assets/app/icon-192.png?v=20260531perf" type="image/png">
-    <link rel="apple-touch-icon" href="/assets/app/icon-192.png?v=20260531perf">
+      name="apple-itunes-app"
+      content="app-id=6761749597, app-argument=https://apps.apple.com/us/app/storagecleaner-safe-clean/id6761749597"
+    />
+    <meta property="og:title" content="Storage Cleaner for iPhone — Review Duplicates &amp; Free Space" />
+    <meta
+      property="og:description"
+      content="Review duplicate photos, similar shots, and large videos on your iPhone before cleanup."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://storagecleaner.mesikalabs.com/" />
+    <meta
+      property="og:image"
+      content="https://storagecleaner.mesikalabs.com/assets/marketing/storagecleaner-chaos-hero-web.jpg"
+    />
+    <meta
+      property="og:image:alt"
+      content="StorageCleaner app shown on an iPhone during a busy storage cleanup moment"
+    />
+    <link rel="canonical" href="https://storagecleaner.mesikalabs.com/" />
+    <link rel="icon" type="image/webp" href="/assets/showroom/icon.webp" />
+    <link rel="apple-touch-icon" href="/assets/app/icon-192.png?v=20260531perf" />
     <script type="application/ld+json">
-    {
+      {
         "@context": "https://schema.org",
         "@type": "SoftwareApplication",
         "name": "Storage Cleaner",
         "alternateName": "StorageCleaner",
         "url": "https://storagecleaner.mesikalabs.com/",
         "downloadUrl": "https://apps.apple.com/us/app/storagecleaner-safe-clean/id6761749597",
-        "operatingSystem": "iOS 17+",
+        "operatingSystem": "iOS 17.6+",
         "applicationCategory": "UtilitiesApplication",
         "description": "Storage Cleaner helps iPhone users review duplicate photos, similar shots, screenshots, large videos, and contacts before deleting anything.",
         "offers": {
-            "@type": "Offer",
-            "price": "0",
-            "priceCurrency": "USD",
-            "description": "Free download with limited free cleanup and optional auto-renewable Premium subscriptions."
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD",
+          "description": "Free download with limited free cleanup and optional auto-renewable Premium subscriptions."
         },
         "publisher": {
-            "@type": "Organization",
-            "name": "MesikaLabs",
-            "url": "https://mesikalabs.com/"
+          "@type": "Organization",
+          "name": "MesikaLabs",
+          "url": "https://mesikalabs.com/"
         }
-    }
+      }
     </script>
-    <style>
-        :root {
-            --bg: #f5f7fb;
-            --surface: rgba(255, 255, 255, 0.82);
-            --surface-strong: #ffffff;
-            --surface-dark: #0d1b2a;
-            --text: #0f172a;
-            --muted: #526075;
-            --muted-soft: #718198;
-            --border: rgba(148, 163, 184, 0.22);
-            --line: rgba(148, 163, 184, 0.16);
-            --accent: #0a66ff;
-            --accent-deep: #0057d9;
-            --accent-soft: #dbeafe;
-            --success: #12715b;
-            --success-soft: #dcfce7;
-            --shadow-lg: 0 30px 70px rgba(15, 23, 42, 0.12);
-            --shadow-md: 0 18px 40px rgba(15, 23, 42, 0.08);
-            --radius-xl: 32px;
-            --radius-lg: 24px;
-            --radius-md: 18px;
-            --content: 1180px;
-        }
-
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-        }
-
-        html {
-            scroll-behavior: smooth;
-            overflow-x: hidden;
-        }
-
-        body {
-            font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", sans-serif;
-            color: var(--text);
-            background:
-                radial-gradient(circle at top left, rgba(10, 102, 255, 0.10), transparent 36%),
-                radial-gradient(circle at top right, rgba(14, 165, 233, 0.14), transparent 28%),
-                linear-gradient(180deg, #fbfdff 0%, var(--bg) 48%, #ffffff 100%);
-            -webkit-font-smoothing: antialiased;
-            text-rendering: optimizeLegibility;
-            overflow-x: hidden;
-        }
-
-        img {
-            display: block;
-            max-width: 100%;
-            height: auto;
-        }
-
-        a {
-            color: inherit;
-            text-decoration: none;
-        }
-
-        .page-shell {
-            width: min(100% - 32px, var(--content));
-            margin: 0 auto;
-        }
-
-        .topbar {
-            position: sticky;
-            top: 0;
-            z-index: 30;
-            backdrop-filter: blur(22px);
-            background: rgba(245, 247, 251, 0.72);
-            border-bottom: 1px solid rgba(148, 163, 184, 0.10);
-        }
-
-        .topbar-inner {
-            width: min(100% - 32px, var(--content));
-            margin: 0 auto;
-            padding: 16px 0;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 16px;
-        }
-
-        .brand {
-            display: flex;
-            align-items: center;
-            gap: 14px;
-            min-width: 0;
-        }
-
-        .brand-icon {
-            width: 44px;
-            height: 44px;
-            border-radius: 12px;
-            box-shadow: 0 10px 28px rgba(18, 24, 40, 0.18);
-        }
-
-        .brand-copy {
-            min-width: 0;
-        }
-
-        .brand-name {
-            font-size: 1rem;
-            font-weight: 700;
-            letter-spacing: 0;
-        }
-
-        .brand-subtitle {
-            font-size: 0.88rem;
-            color: var(--muted);
-            margin-top: 2px;
-        }
-
-        .site-nav {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 4px;
-            padding: 6px;
-            border: 1px solid rgba(148, 163, 184, 0.18);
-            border-radius: 999px;
-            background: rgba(255, 255, 255, 0.54);
-        }
-
-        .site-nav a {
-            display: inline-flex;
-            align-items: center;
-            min-height: 34px;
-            padding: 0 12px;
-            border-radius: 999px;
-            color: var(--muted);
-            font-size: 0.9rem;
-            font-weight: 650;
-            white-space: nowrap;
-        }
-
-        .site-nav a:hover {
-            color: var(--text);
-            background: rgba(10, 102, 255, 0.08);
-        }
-
-        .button-row {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 12px;
-            align-items: center;
-        }
-
-        .button {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            gap: 8px;
-            border: 0;
-            border-radius: 999px;
-            padding: 14px 22px;
-            font-weight: 600;
-            font-size: 0.98rem;
-            font-family: inherit;
-            cursor: pointer;
-            transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease, color 0.2s ease;
-        }
-
-        .button:hover {
-            transform: translateY(-1px);
-        }
-
-        .button-primary {
-            background: linear-gradient(135deg, var(--accent), #2b8cff);
-            color: #ffffff;
-            box-shadow: 0 18px 34px rgba(10, 102, 255, 0.20);
-        }
-
-        .button-primary:hover {
-            background: linear-gradient(135deg, var(--accent-deep), #1874ff);
-        }
-
-        .button-secondary {
-            background: rgba(255, 255, 255, 0.78);
-            border: 1px solid rgba(148, 163, 184, 0.22);
-            color: var(--text);
-        }
-
-        .button-quiet {
-            background: transparent;
-            font-size: 0.94rem;
-            color: var(--muted);
-            font-weight: 600;
-        }
-
-        .hero {
-            padding: 48px 0 28px;
-        }
-
-        .hero-grid {
-            display: grid;
-            grid-template-columns: minmax(0, 1.06fr) minmax(320px, 0.94fr);
-            gap: 36px;
-            align-items: center;
-        }
-
-        .hero-grid > *,
-        .resource-panel > * {
-            min-width: 0;
-        }
-
-        .eyebrow {
-            display: inline-flex;
-            align-items: center;
-            gap: 10px;
-            padding: 9px 14px;
-            border-radius: 999px;
-            background: rgba(255, 255, 255, 0.86);
-            border: 1px solid rgba(148, 163, 184, 0.20);
-            color: var(--muted);
-            font-size: 0.88rem;
-            font-weight: 600;
-            margin-bottom: 18px;
-        }
-
-        .eyebrow-dot {
-            width: 9px;
-            height: 9px;
-            border-radius: 50%;
-            background: linear-gradient(135deg, var(--accent), #4ea6ff);
-            box-shadow: 0 0 0 6px rgba(10, 102, 255, 0.10);
-        }
-
-        h1 {
-            font-size: 4.9rem;
-            line-height: 0.95;
-            letter-spacing: 0;
-            font-weight: 760;
-            max-width: 12ch;
-        }
-
-        .hero-lead {
-            margin-top: 20px;
-            max-width: 62ch;
-            font-size: 1.15rem;
-            line-height: 1.75;
-            color: var(--muted);
-            overflow-wrap: break-word;
-        }
-
-        .hero-microcopy {
-            margin-top: 16px;
-            max-width: 62ch;
-            color: var(--muted-soft);
-            font-size: 0.95rem;
-            line-height: 1.6;
-            overflow-wrap: break-word;
-        }
-
-        .hero-actions {
-            margin-top: 28px;
-        }
-
-        .trust-badges {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 12px;
-            margin-top: 22px;
-        }
-
-        .trust-badge {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            border-radius: 999px;
-            background: rgba(255, 255, 255, 0.86);
-            border: 1px solid rgba(148, 163, 184, 0.18);
-            padding: 10px 14px;
-            font-size: 0.9rem;
-            font-weight: 600;
-            color: var(--text);
-        }
-
-        .trust-badge svg {
-            width: 15px;
-            height: 15px;
-            fill: var(--success);
-            flex-shrink: 0;
-        }
-
-        .hero-visual {
-            position: relative;
-            min-height: 680px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-
-        .hero-glow {
-            position: absolute;
-            inset: 8% 4% auto 8%;
-            height: 74%;
-            border-radius: 42px;
-            background:
-                radial-gradient(circle at top, rgba(82, 124, 255, 0.28), transparent 52%),
-                radial-gradient(circle at 20% 80%, rgba(56, 189, 248, 0.16), transparent 48%),
-                linear-gradient(180deg, rgba(4, 16, 34, 0.96), rgba(13, 31, 70, 0.86));
-            filter: blur(2px);
-        }
-
-        .phone-frame {
-            position: relative;
-            background: rgba(6, 18, 40, 0.72);
-            border: 1px solid rgba(129, 161, 255, 0.24);
-            border-radius: 38px;
-            padding: 14px;
-            box-shadow: 0 30px 80px rgba(5, 15, 34, 0.32), 0 0 42px rgba(55, 101, 255, 0.16);
-            backdrop-filter: blur(20px);
-        }
-
-        .phone-frame img {
-            width: 100%;
-            border-radius: 28px;
-        }
-
-        .phone-main {
-            width: min(100%, 360px);
-            z-index: 2;
-        }
-
-        .phone-photos {
-            position: absolute;
-            width: 214px;
-            top: 52px;
-            right: -10px;
-            transform: rotate(8deg);
-            z-index: 1;
-        }
-
-        .phone-videos {
-            position: absolute;
-            width: 226px;
-            left: -12px;
-            bottom: 44px;
-            transform: rotate(-9deg);
-            z-index: 1;
-        }
-
-        .floating-note {
-            position: absolute;
-            right: 32px;
-            bottom: 0;
-            z-index: 3;
-            max-width: 240px;
-            background: rgba(255, 255, 255, 0.94);
-            border: 1px solid rgba(148, 163, 184, 0.16);
-            border-radius: 22px;
-            padding: 18px 18px 16px;
-            box-shadow: var(--shadow-md);
-        }
-
-        .floating-note strong {
-            display: block;
-            font-size: 0.92rem;
-            letter-spacing: 0;
-        }
-
-        .floating-note p {
-            margin-top: 6px;
-            color: var(--muted);
-            font-size: 0.9rem;
-            line-height: 1.5;
-        }
-
-        .hero-visual-chaos {
-            min-height: 620px;
-        }
-
-        .chaos-frame {
-            position: relative;
-            z-index: 2;
-            width: min(100%, 560px);
-            margin: 0;
-            overflow: hidden;
-            border: 1px solid rgba(129, 161, 255, 0.24);
-            border-radius: 34px;
-            background: rgba(6, 18, 40, 0.72);
-            box-shadow: 0 30px 80px rgba(5, 15, 34, 0.30), 0 0 42px rgba(55, 101, 255, 0.16);
-        }
-
-        .chaos-frame img {
-            display: block;
-            width: 100%;
-        }
-
-        .campaign-proof {
-            padding: 32px 0 42px;
-        }
-
-        .campaign-grid {
-            display: grid;
-            grid-template-columns: repeat(3, minmax(0, 1fr));
-            gap: 18px;
-            align-items: stretch;
-        }
-
-        .campaign-card {
-            position: relative;
-            margin: 0;
-            overflow: hidden;
-            border: 1px solid var(--border);
-            border-radius: var(--radius-xl);
-            background: var(--surface);
-            box-shadow: var(--shadow-md);
-        }
-
-        .campaign-card img,
-        .campaign-card video {
-            display: block;
-            width: 100%;
-            aspect-ratio: 405 / 720;
-            object-fit: cover;
-            background: #0d1b2a;
-        }
-
-        .campaign-card video {
-            cursor: pointer;
-        }
-
-        .video-chip {
-            position: absolute;
-            top: 14px;
-            left: 14px;
-            z-index: 2;
-            padding: 7px 10px;
-            border-radius: 999px;
-            background: rgba(15, 23, 42, 0.78);
-            color: #ffffff;
-            font-size: 0.78rem;
-            font-weight: 800;
-            backdrop-filter: blur(10px);
-        }
-
-        .campaign-card figcaption {
-            display: grid;
-            gap: 8px;
-            padding: 18px;
-        }
-
-        .campaign-card strong {
-            font-size: 1.04rem;
-        }
-
-        .campaign-card span {
-            color: var(--muted);
-            line-height: 1.58;
-        }
-
-        section {
-            padding: 42px 0;
-        }
-
-        .section-header {
-            max-width: 760px;
-            margin-bottom: 24px;
-        }
-
-        .section-header.centered {
-            text-align: center;
-            margin-left: auto;
-            margin-right: auto;
-        }
-
-        .section-label {
-            display: inline-block;
-            margin-bottom: 12px;
-            color: var(--accent-deep);
-            font-size: 0.84rem;
-            font-weight: 700;
-            letter-spacing: 0.12em;
-            text-transform: uppercase;
-        }
-
-        h2 {
-            font-size: 3.15rem;
-            line-height: 1.04;
-            letter-spacing: 0;
-            font-weight: 740;
-        }
-
-        .section-copy {
-            margin-top: 14px;
-            color: var(--muted);
-            font-size: 1.05rem;
-            line-height: 1.78;
-        }
-
-        .proof-grid {
-            display: grid;
-            grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
-            gap: 22px;
-            align-items: stretch;
-        }
-
-        .proof-stack {
-            display: grid;
-            gap: 22px;
-        }
-
-        .shot-card {
-            background: var(--surface);
-            border: 1px solid var(--border);
-            border-radius: var(--radius-xl);
-            padding: 18px;
-            backdrop-filter: blur(20px);
-            box-shadow: var(--shadow-md);
-        }
-
-        .shot-card img {
-            width: 100%;
-            border-radius: 26px;
-            background: #071429;
-            box-shadow: inset 0 0 0 1px rgba(125, 168, 255, 0.18);
-        }
-
-        .shot-card h3 {
-            margin-top: 16px;
-            font-size: 1.14rem;
-            line-height: 1.3;
-            letter-spacing: 0;
-        }
-
-        .shot-card p {
-            margin-top: 8px;
-            color: var(--muted);
-            line-height: 1.65;
-            font-size: 0.97rem;
-        }
-
-        .pain-grid,
-        .steps-grid,
-        .difference-grid,
-        .trust-grid,
-        .pricing-grid,
-        .meta-grid {
-            display: grid;
-            gap: 18px;
-        }
-
-        .pain-grid {
-            grid-template-columns: repeat(3, minmax(0, 1fr));
-        }
-
-        .steps-grid {
-            grid-template-columns: repeat(3, minmax(0, 1fr));
-        }
-
-        .difference-grid,
-        .trust-grid {
-            grid-template-columns: repeat(2, minmax(0, 1fr));
-        }
-
-        .pricing-grid {
-            grid-template-columns: repeat(3, minmax(0, 1fr));
-            align-items: stretch;
-        }
-
-        .meta-grid {
-            grid-template-columns: repeat(4, minmax(0, 1fr));
-            margin-top: 18px;
-        }
-
-        .glass-card,
-        .step-card,
-        .pricing-card {
-            background: var(--surface);
-            border: 1px solid var(--border);
-            border-radius: var(--radius-lg);
-            padding: 24px;
-            box-shadow: var(--shadow-md);
-            backdrop-filter: blur(18px);
-        }
-
-        .glass-card strong,
-        .step-card strong,
-        .pricing-card strong {
-            display: block;
-            font-size: 1.06rem;
-            letter-spacing: 0;
-            line-height: 1.3;
-        }
-
-        .glass-card p,
-        .step-card p,
-        .pricing-card p,
-        .meta-card p {
-            margin-top: 10px;
-            color: var(--muted);
-            font-size: 0.96rem;
-            line-height: 1.68;
-        }
-
-        .card-kicker {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            width: 38px;
-            height: 38px;
-            border-radius: 12px;
-            margin-bottom: 16px;
-            background: var(--accent-soft);
-            color: var(--accent-deep);
-            font-weight: 700;
-            font-size: 0.95rem;
-        }
-
-        .pill-list {
-            list-style: none;
-            display: grid;
-            gap: 12px;
-            margin-top: 18px;
-        }
-
-        .pill-list li {
-            display: flex;
-            align-items: flex-start;
-            gap: 10px;
-            color: var(--muted);
-            line-height: 1.62;
-            font-size: 0.95rem;
-        }
-
-        .pill-list li::before {
-            content: "";
-            width: 8px;
-            height: 8px;
-            margin-top: 8px;
-            border-radius: 50%;
-            background: var(--accent);
-            flex-shrink: 0;
-        }
-
-        .difference {
-            background: linear-gradient(180deg, rgba(255, 255, 255, 0.66), rgba(255, 255, 255, 0.90));
-            border-top: 1px solid var(--line);
-            border-bottom: 1px solid var(--line);
-        }
-
-        .difference-lead {
-            display: grid;
-            grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
-            gap: 22px;
-            align-items: start;
-            margin-bottom: 24px;
-        }
-
-        .quote-card {
-            background: linear-gradient(180deg, #0f1e35, #132947);
-            color: #f8fbff;
-            border-radius: var(--radius-xl);
-            padding: 28px;
-            box-shadow: var(--shadow-lg);
-        }
-
-        .quote-card p {
-            color: rgba(235, 244, 255, 0.82);
-            font-size: 1rem;
-            line-height: 1.75;
-        }
-
-        .quote-card strong {
-            display: block;
-            margin-bottom: 12px;
-            font-size: 1.18rem;
-            letter-spacing: 0;
-        }
-
-        .trust-panel {
-            background: linear-gradient(160deg, rgba(13, 27, 42, 0.96), rgba(17, 36, 58, 0.90));
-            color: #f8fbff;
-            border-radius: 36px;
-            padding: 34px;
-            box-shadow: var(--shadow-lg);
-        }
-
-        .trust-panel .section-label {
-            color: #8ec7ff;
-        }
-
-        .trust-panel .section-copy {
-            color: rgba(226, 232, 240, 0.84);
-        }
-
-        .trust-actions {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 12px;
-            margin: 24px 0;
-        }
-
-        .trust-actions .button-secondary {
-            background: rgba(255, 255, 255, 0.10);
-            border-color: rgba(255, 255, 255, 0.16);
-            color: #ffffff;
-        }
-
-        .trust-actions .button-quiet {
-            color: rgba(226, 232, 240, 0.86);
-        }
-
-        .trust-panel .glass-card {
-            background: rgba(255, 255, 255, 0.08);
-            border-color: rgba(255, 255, 255, 0.10);
-            box-shadow: none;
-        }
-
-        .trust-panel .glass-card strong {
-            color: #ffffff;
-        }
-
-        .trust-panel .glass-card p {
-            color: rgba(226, 232, 240, 0.82);
-        }
-
-        .gmail-card {
-            grid-column: 1 / -1;
-            position: relative;
-            overflow: hidden;
-        }
-
-        .gmail-card::after {
-            content: "";
-            position: absolute;
-            width: 180px;
-            height: 180px;
-            right: -72px;
-            bottom: -104px;
-            border-radius: 50%;
-            background: rgba(10, 102, 255, 0.20);
-            pointer-events: none;
-        }
-
-        .gmail-card code {
-            display: inline-block;
-            margin: 12px 0;
-            padding: 7px 10px;
-            border: 1px solid rgba(142, 199, 255, 0.24);
-            border-radius: 9px;
-            background: rgba(5, 14, 28, 0.34);
-            color: #b9dcff;
-            font-family: ui-monospace, "SFMono-Regular", Menlo, monospace;
-            font-size: 0.86rem;
-        }
-
-        .gmail-detail {
-            display: block;
-            margin-top: 12px;
-            color: rgba(185, 220, 255, 0.92);
-            font-size: 0.92rem;
-            font-weight: 650;
-        }
-
-        .trust-link {
-            color: #ffffff;
-            text-decoration: underline;
-        }
-
-        .meta-card {
-            background: rgba(255, 255, 255, 0.08);
-            border: 1px solid rgba(255, 255, 255, 0.10);
-            border-radius: 18px;
-            padding: 18px;
-        }
-
-        .meta-card strong {
-            display: block;
-            font-size: 0.98rem;
-            letter-spacing: 0;
-        }
-
-        .pricing-card {
-            position: relative;
-            display: flex;
-            flex-direction: column;
-            gap: 16px;
-        }
-
-        .pricing-card.featured {
-            border-color: rgba(10, 102, 255, 0.34);
-            box-shadow: 0 26px 52px rgba(10, 102, 255, 0.14);
-        }
-
-        .pricing-badge {
-            position: absolute;
-            top: 18px;
-            right: 18px;
-            border-radius: 999px;
-            background: var(--accent-soft);
-            color: var(--accent-deep);
-            padding: 7px 11px;
-            font-size: 0.74rem;
-            font-weight: 700;
-            letter-spacing: 0.08em;
-            text-transform: uppercase;
-        }
-
-        .plan-name {
-            font-size: 1.04rem;
-            font-weight: 700;
-            letter-spacing: 0;
-        }
-
-        .plan-price {
-            font-size: 2.4rem;
-            line-height: 0.96;
-            letter-spacing: 0;
-            font-weight: 760;
-        }
-
-        .plan-period {
-            color: var(--muted);
-            font-size: 0.92rem;
-            margin-top: -8px;
-        }
-
-        .plan-list {
-            list-style: none;
-            display: grid;
-            gap: 10px;
-            color: var(--muted);
-            font-size: 0.95rem;
-            line-height: 1.58;
-        }
-
-        .plan-list li {
-            display: flex;
-            gap: 10px;
-            align-items: flex-start;
-        }
-
-        .plan-list li::before {
-            content: "✓";
-            color: var(--success);
-            font-weight: 700;
-            flex-shrink: 0;
-        }
-
-        .pricing-footnote {
-            margin-top: 18px;
-            color: var(--muted-soft);
-            font-size: 0.92rem;
-            line-height: 1.66;
-            text-align: center;
-        }
-
-        .faq {
-            padding-bottom: 60px;
-        }
-
-        .faq-list {
-            display: grid;
-            gap: 14px;
-        }
-
-        details {
-            background: var(--surface-strong);
-            border: 1px solid rgba(148, 163, 184, 0.16);
-            border-radius: 22px;
-            padding: 0 22px;
-            box-shadow: var(--shadow-md);
-        }
-
-        summary {
-            list-style: none;
-            cursor: pointer;
-            padding: 22px 0;
-            font-weight: 650;
-            letter-spacing: 0;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 16px;
-        }
-
-        summary::-webkit-details-marker {
-            display: none;
-        }
-
-        summary::after {
-            content: "+";
-            color: var(--accent);
-            font-size: 1.4rem;
-            line-height: 1;
-            flex-shrink: 0;
-        }
-
-        details[open] summary::after {
-            content: "−";
-        }
-
-        .faq-answer {
-            padding: 0 0 22px;
-            color: var(--muted);
-            font-size: 0.97rem;
-            line-height: 1.72;
-        }
-
-        .resource-panel {
-            display: grid;
-            grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
-            gap: 18px;
-            align-items: stretch;
-        }
-
-        .resource-lead {
-            border-radius: 34px;
-            padding: 30px;
-            background:
-                radial-gradient(circle at top right, rgba(10, 102, 255, 0.16), transparent 34%),
-                rgba(255, 255, 255, 0.82);
-            border: 1px solid var(--border);
-            box-shadow: var(--shadow-md);
-        }
-
-        .resource-lead h2 {
-            max-width: 11ch;
-        }
-
-        .resource-lead p {
-            margin-top: 14px;
-            color: var(--muted);
-            line-height: 1.72;
-        }
-
-        .resource-list {
-            display: grid;
-            gap: 14px;
-        }
-
-        .resource-card {
-            display: grid;
-            gap: 8px;
-            min-height: 132px;
-            padding: 22px;
-            border: 1px solid var(--border);
-            border-radius: 24px;
-            background: rgba(255, 255, 255, 0.82);
-            box-shadow: var(--shadow-md);
-            transition: transform 0.2s ease, border-color 0.2s ease;
-        }
-
-        .resource-card:hover {
-            border-color: rgba(10, 102, 255, 0.32);
-            transform: translateY(-1px);
-        }
-
-        .resource-card span {
-            color: var(--accent);
-            font-size: 0.78rem;
-            font-weight: 760;
-            letter-spacing: 0.08em;
-            text-transform: uppercase;
-        }
-
-        .resource-card strong {
-            font-size: 1.08rem;
-            line-height: 1.25;
-        }
-
-        .resource-card p {
-            color: var(--muted);
-            line-height: 1.58;
-        }
-
-        .final-cta {
-            padding-bottom: 120px;
-        }
-
-        .cta-panel {
-            border-radius: 36px;
-            padding: 34px;
-            background:
-                radial-gradient(circle at top right, rgba(111, 190, 255, 0.34), transparent 34%),
-                linear-gradient(135deg, #0f1f34, #102640 62%, #12325b);
-            color: #ffffff;
-            box-shadow: var(--shadow-lg);
-        }
-
-        .cta-panel h2 {
-            max-width: 10ch;
-        }
-
-        .cta-panel p {
-            margin-top: 14px;
-            max-width: 58ch;
-            color: rgba(226, 232, 240, 0.84);
-            line-height: 1.74;
-        }
-
-        .cta-panel .button-row {
-            margin-top: 26px;
-        }
-
-        .footer {
-            width: min(100% - 32px, var(--content));
-            margin: 0 auto;
-            padding: 0 0 116px;
-            display: flex;
-            justify-content: space-between;
-            gap: 16px;
-            align-items: center;
-            flex-wrap: wrap;
-            color: var(--muted-soft);
-            font-size: 0.9rem;
-        }
-
-        .footer-links {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 18px;
-        }
-
-        .footer-links a:hover {
-            color: var(--accent);
-        }
-
-        .native-popover {
-            width: min(440px, calc(100vw - 32px));
-            margin: auto;
-            padding: 24px;
-            color: var(--text);
-            background: rgba(255, 255, 255, 0.98);
-            border: 1px solid rgba(148, 163, 184, 0.24);
-            border-radius: 24px;
-            box-shadow: var(--shadow-lg);
-        }
-
-        [popover] {
-            display: none;
-        }
-
-        [popover]:is(:popover-open, [data-popover-open="true"]) {
-            display: block;
-        }
-
-        .native-popover h3,
-        .native-dialog h2 {
-            font-size: 1.35rem;
-            line-height: 1.12;
-            letter-spacing: 0;
-        }
-
-        .native-popover p,
-        .native-dialog p {
-            margin-top: 10px;
-            color: var(--muted);
-            line-height: 1.66;
-        }
-
-        .native-popover ul,
-        .native-dialog ul {
-            display: grid;
-            gap: 10px;
-            margin-top: 16px;
-            padding-left: 20px;
-            color: var(--muted);
-            line-height: 1.58;
-        }
-
-        .native-popover .button-row,
-        .native-dialog .button-row {
-            margin-top: 22px;
-        }
-
-        .native-dialog {
-            width: min(720px, calc(100vw - 32px));
-            max-height: min(760px, calc(100vh - 32px));
-            margin: auto;
-            padding: 0;
-            color: var(--text);
-            background: transparent;
-            border: 0;
-        }
-
-        .native-dialog::backdrop {
-            background: rgba(6, 18, 40, 0.52);
-            backdrop-filter: blur(10px);
-        }
-
-        .native-dialog-shell {
-            padding: 28px;
-            overflow: auto;
-            border: 1px solid rgba(148, 163, 184, 0.24);
-            border-radius: 28px;
-            background: rgba(255, 255, 255, 0.98);
-            box-shadow: var(--shadow-lg);
-        }
-
-        .native-dialog:not([open]):not([data-dialog-open="true"]) {
-            display: none;
-        }
-
-        .mobile-download {
-            position: fixed;
-            left: 16px;
-            right: 16px;
-            bottom: 16px;
-            z-index: 40;
-            display: none;
-            align-items: center;
-            justify-content: space-between;
-            gap: 12px;
-            padding: 14px;
-            border-radius: 22px;
-            background: rgba(255, 255, 255, 0.92);
-            border: 1px solid rgba(148, 163, 184, 0.20);
-            box-shadow: 0 20px 40px rgba(15, 23, 42, 0.16);
-            backdrop-filter: blur(18px);
-        }
-
-        .mobile-download strong {
-            display: block;
-            font-size: 0.96rem;
-            letter-spacing: 0;
-        }
-
-        .mobile-download > div {
-            flex: 1 1 0;
-            min-width: 0;
-        }
-
-        .mobile-download span {
-            display: block;
-            margin-top: 3px;
-            color: var(--muted);
-            font-size: 0.83rem;
-        }
-
-        .mobile-download .button-primary {
-            display: inline-flex;
-            width: auto;
-            margin-top: 0;
-            padding: 12px 16px;
-            color: #ffffff;
-        }
-
-        @media (max-width: 1080px) {
-            .hero-grid,
-            .proof-grid,
-            .difference-lead,
-            .difference-grid,
-            .trust-grid,
-            .pricing-grid,
-            .meta-grid,
-            .resource-panel,
-            .campaign-grid {
-                grid-template-columns: 1fr;
-            }
-
-            .hero-visual {
-                min-height: 620px;
-                margin-top: 10px;
-            }
-
-            .hero-visual-chaos {
-                min-height: auto;
-            }
-
-            .phone-photos {
-                right: 10px;
-            }
-
-            .phone-videos {
-                left: 8px;
-            }
-        }
-
-        @media (max-width: 860px) {
-            .pain-grid,
-            .steps-grid {
-                grid-template-columns: 1fr;
-            }
-
-            .topbar-inner {
-                align-items: flex-start;
-                flex-direction: column;
-                padding: 14px 0;
-            }
-
-            .site-nav {
-                width: 100%;
-                justify-content: flex-start;
-                overflow-x: auto;
-            }
-
-            .topbar .button-primary {
-                display: none;
-            }
-
-            .hero {
-                padding-top: 34px;
-            }
-
-            h1 {
-                font-size: 4rem;
-                max-width: 11ch;
-            }
-
-            h2 {
-                font-size: 2.65rem;
-            }
-
-            .hero-visual {
-                min-height: 560px;
-            }
-
-            .phone-main {
-                width: min(100%, 320px);
-            }
-
-            .phone-photos {
-                width: 185px;
-                top: 28px;
-            }
-
-            .phone-videos {
-                width: 194px;
-                left: 4px;
-                bottom: 26px;
-            }
-
-            .floating-note {
-                right: 10px;
-                max-width: 220px;
-            }
-
-            .mobile-download {
-                display: flex;
-            }
-
-            .mobile-download .button-primary {
-                flex-shrink: 0;
-            }
-
-            .footer {
-                padding-bottom: 142px;
-            }
-        }
-
-        @media (max-width: 560px) {
-            .page-shell,
-            .topbar-inner,
-            .footer {
-                width: min(100% - 24px, var(--content));
-            }
-
-            .brand-subtitle {
-                display: none;
-            }
-
-            .hero {
-                padding: 24px 0 12px;
-            }
-
-            h1 {
-                font-size: 2.55rem;
-                line-height: 0.98;
-            }
-
-            h2 {
-                font-size: 2.1rem;
-            }
-
-            .hero-lead,
-            .section-copy,
-            .cta-panel p {
-                max-width: 100%;
-                font-size: 1rem;
-            }
-
-            .hero-lead {
-                width: min(32ch, 100%);
-            }
-
-            .hero-microcopy {
-                width: min(34ch, 100%);
-            }
-
-            .mobile-download .button-primary {
-                display: none;
-            }
-
-            .mobile-download .button-primary::before {
-                content: none;
-            }
-
-            .hero-actions .button-row,
-            .trust-actions,
-            .cta-panel .button-row {
-                flex-direction: column;
-                align-items: stretch;
-            }
-
-            .button {
-                width: 100%;
-            }
-
-            .mobile-download .button-primary {
-                display: none;
-            }
-
-            .button-quiet {
-                justify-content: center;
-            }
-
-            .trust-badges {
-                gap: 10px;
-            }
-
-            .trust-badge {
-                width: 100%;
-                justify-content: flex-start;
-            }
-
-            .hero-visual {
-                min-height: 500px;
-            }
-
-            .phone-main {
-                width: 260px;
-            }
-
-            .phone-photos {
-                width: 150px;
-                right: 0;
-                top: 46px;
-            }
-
-            .phone-videos {
-                width: 160px;
-                left: 0;
-                bottom: 72px;
-            }
-
-            .floating-note {
-                left: 10px;
-                right: 10px;
-                bottom: 0;
-                max-width: none;
-            }
-
-            .glass-card,
-            .step-card,
-            .pricing-card,
-            .quote-card,
-            .trust-panel,
-            .cta-panel,
-            .resource-lead,
-            details {
-                padding-left: 20px;
-                padding-right: 20px;
-            }
-
-            .shot-card {
-                padding: 14px;
-            }
-
-            .shot-card img {
-                border-radius: 22px;
-            }
-        }
-    </style>
-</head>
-<body>
-    <header class="topbar">
-        <div class="topbar-inner">
-            <a class="brand" href="#top">
-                <img class="brand-icon" src="./assets/app/icon-192.png?v=20260531perf" alt="" width="192" height="192">
-                <div class="brand-copy">
-                    <div class="brand-name">StorageCleaner</div>
-                    <div class="brand-subtitle">Privacy-first storage cleanup for iPhone</div>
-                </div>
-            </a>
-            <nav class="site-nav" aria-label="Primary navigation">
-                <a href="#proof">Screens</a>
-                <a href="./blog/">Blog</a>
-                <a href="./support/">Support</a>
-                <a href="./privacy/">Privacy</a>
-            </nav>
-            <a class="button button-primary" href="https://apps.apple.com/us/app/storagecleaner-safe-clean/id6761749597">Download on the App Store</a>
-        </div>
+    <link rel="alternate" hreflang="en" href="https://storagecleaner.mesikalabs.com/" />
+    <link rel="alternate" hreflang="he" href="https://storagecleaner.mesikalabs.com/he/" />
+    <link rel="alternate" hreflang="x-default" href="https://storagecleaner.mesikalabs.com/" />
+    <link rel="stylesheet" href="/assets/showroom/app.css" />
+    <script defer src="/assets/showroom/showcase.js"></script>
+  </head>
+  <body class="storagecleaner" id="top">
+    <a class="skip" href="#content">Skip to content</a>
+    <header class="bound">
+      <a href="https://mesikalabs.com/" class="brand" dir="ltr"
+        ><svg viewBox="0 0 160 100" aria-hidden="true">
+          <path fill="currentColor" d="M0 43 47 3a3 3 0 0 1 4 0v58L3 99a2 2 0 0 1-3-2Z" />
+          <path fill="var(--ink)" d="m49 2 63 37v58a3 3 0 0 1-3 0L49 61Z" />
+          <path fill="currentColor" d="m111 39 46-37a2 2 0 0 1 3 2v57l-49 37Z" /></svg
+        >MesikaLabs</a
+      >
+      <nav aria-label="Main">
+        <a class="wide" href="#proof">Screens</a><a class="" href="/blog/">Blog</a
+        ><a class="" href="/support/">Support</a><a class="locale" hreflang="he" lang="he" href="/he/">עברית</a>
+      </nav>
     </header>
-
-    <main id="top">
-        <section class="hero">
-            <div class="page-shell hero-grid">
-                <div>
-                    <div class="eyebrow">
-                        <span class="eyebrow-dot"></span>
-                        StorageCleaner for iPhone
-                    </div>
-                    <h1>Free up iPhone storage without deleting blindly.</h1>
-                    <p class="hero-lead">
-                        Storage Cleaner uses on-device AI to help you find duplicate photos, similar shots,
-                        screenshots, large videos, and more, then review everything before anything is removed.
-                    </p>
-                    <div class="hero-actions">
-                        <div class="button-row">
-                            <a class="button button-primary" href="https://apps.apple.com/us/app/storagecleaner-safe-clean/id6761749597">Download Free on the App Store</a>
-                            <a class="button button-secondary" href="#proof">See the app</a>
-                        </div>
-                    </div>
-                    <div class="trust-badges">
-                        <span class="trust-badge">
-                            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 16.17 4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
-                            All AI runs on-device
-                        </span>
-                        <span class="trust-badge">
-                            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 16.17 4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
-                            No media uploads
-                        </span>
-                        <span class="trust-badge">
-                            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 16.17 4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
-                            Review before delete
-                        </span>
-                        <span class="trust-badge">
-                            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 16.17 4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
-                            iPhone, iOS 17+
-                        </span>
-                    </div>
-                    <p class="hero-microcopy">
-                        Built for people who are running out of storage, have too many duplicate photos,
-                        and do not want a cleaner app making risky decisions for them.
-                    </p>
-                </div>
-
-                <div class="hero-visual hero-visual-chaos">
-                    <div class="hero-glow"></div>
-                    <figure class="chaos-frame">
-                        <img src="./assets/marketing/storagecleaner-chaos-hero-web.jpg?v=20260531perf" alt="Storage Cleaner app shown on an iPhone during a busy storage cleanup moment" width="900" height="900" fetchpriority="high">
-                    </figure>
-                    <div class="floating-note">
-                        <strong>Nothing is removed automatically.</strong>
-                        <p>Scan first, review suggestions, then choose what you want to keep or remove.</p>
-                    </div>
-                </div>
+    <main id="content">
+      <div class="hero bound">
+        <div class="intro">
+          <p class="product">
+            <img src="/assets/showroom/icon.webp" alt="" width="48" height="48" /><bdi>Storage Cleaner</bdi>
+          </p>
+          <h1 id="hero-title">Find duplicates. <span>Keep the best.</span></h1>
+          <p class="lead">
+            Compare similar photos side by side. Choose the ones to keep and review every deletion before it
+            happens.
+          </p>
+        </div>
+        <section class="showcase" aria-label="App screens">
+          <figure class="feature" data-name="Exact duplicates">
+            <div class="art" dir="ltr">
+              <img
+                class="phone"
+                src="/assets/showroom/clean4.avif"
+                width="1320"
+                height="2868"
+                alt="Exact duplicates"
+                fetchpriority="high"
+              /><img
+                class="back"
+                src="/assets/showroom/clean1.avif"
+                width="1320"
+                height="2868"
+                alt=""
+                loading="lazy"
+                decoding="async"
+              />
             </div>
+            <figcaption>Exact duplicates</figcaption>
+          </figure>
+          <template
+            ><figure class="feature" data-name="Compare photos">
+              <div class="art" dir="ltr">
+                <img
+                  class="phone"
+                  src="/assets/showroom/clean3.avif"
+                  width="1320"
+                  height="2868"
+                  alt="Compare photos"
+                  loading="lazy"
+                  decoding="async"
+                /><img
+                  class="back"
+                  src="/assets/showroom/clean1.avif"
+                  width="1320"
+                  height="2868"
+                  alt=""
+                  loading="lazy"
+                  decoding="async"
+                />
+              </div>
+              <figcaption>Compare photos</figcaption>
+            </figure></template
+          ><template
+            ><figure class="feature" data-name="Review large videos">
+              <div class="art" dir="ltr">
+                <img
+                  class="phone"
+                  src="/assets/showroom/clean6.avif"
+                  width="1320"
+                  height="2868"
+                  alt="Review large videos"
+                  loading="lazy"
+                  decoding="async"
+                /><img
+                  class="back"
+                  src="/assets/showroom/clean1.avif"
+                  width="1320"
+                  height="2868"
+                  alt=""
+                  loading="lazy"
+                  decoding="async"
+                />
+              </div>
+              <figcaption>Review large videos</figcaption>
+            </figure></template
+          ><template
+            ><figure class="feature" data-name="Review contacts">
+              <div class="art" dir="ltr">
+                <img
+                  class="phone"
+                  src="/assets/showroom/clean7.avif"
+                  width="1320"
+                  height="2868"
+                  alt="Review contacts"
+                  loading="lazy"
+                  decoding="async"
+                /><img
+                  class="back"
+                  src="/assets/showroom/clean1.avif"
+                  width="1320"
+                  height="2868"
+                  alt=""
+                  loading="lazy"
+                  decoding="async"
+                />
+              </div>
+              <figcaption>Review contacts</figcaption>
+            </figure></template
+          ><template
+            ><figure class="feature" data-name="Storage overview">
+              <div class="art" dir="ltr">
+                <img
+                  class="phone"
+                  src="/assets/showroom/clean1.avif"
+                  width="1320"
+                  height="2868"
+                  alt="Storage overview"
+                  loading="lazy"
+                  decoding="async"
+                /><img
+                  class="back"
+                  src="/assets/showroom/clean2.avif"
+                  width="1320"
+                  height="2868"
+                  alt=""
+                  loading="lazy"
+                  decoding="async"
+                />
+              </div>
+              <figcaption>Storage overview</figcaption>
+            </figure></template
+          >
+          <div class="selector" hidden>
+            <button data-step="-1" type="button" aria-label="Previous screen">
+              <svg
+                width="24"
+                height="24"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2.2"
+                aria-hidden="true"
+              >
+                <path d="M9 5l7 7-7 7" />
+              </svg></button
+            ><span class="positions" aria-hidden="true"><i class="selected"></i><i></i><i></i><i></i><i></i></span
+            ><button data-step="1" type="button" aria-label="Next screen">
+              <svg
+                width="24"
+                height="24"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2.2"
+                aria-hidden="true"
+              >
+                <path d="M9 5l7 7-7 7" />
+              </svg></button
+            ><span class="sr" role="status" aria-atomic="true"></span>
+          </div>
         </section>
-
-        <section class="campaign-proof" aria-labelledby="campaign-title">
-            <div class="page-shell">
-                <div class="section-header">
-                    <div class="section-label">Storage Panic Energy</div>
-                    <h2 id="campaign-title">The mess is chaotic. The cleanup should not be.</h2>
-                    <p class="section-copy">
-                        More real-world energy, less sterile utility brochure. These campaign frames show the actual
-                        "why is my iPhone full again" moment, while the product proof below stays screenshot-led and review-first.
-                    </p>
-                </div>
-                <div class="campaign-grid" aria-label="StorageCleaner campaign frames">
-                    <figure class="campaign-card">
-                        <video controls muted playsinline preload="none" poster="./assets/marketing/storage-panic-poster.jpg?v=20260531perf" width="405" height="720" aria-label="Storage Cleaner storage panic campaign video with a person reacting to a full iPhone">
-                            <source src="./assets/marketing/storage-panic-skit.mp4#t=2" type="video/mp4">
-                        </video>
-                        <span class="video-chip">10-sec video</span>
-                        <figcaption>
-                            <strong>Storage panic.</strong>
-                            <span>The moment before panic-deleting 400 photos like a sleep-deprived accountant.</span>
-                        </figcaption>
-                    </figure>
-                    <figure class="campaign-card">
-                        <video controls muted playsinline preload="none" poster="./assets/marketing/street-cleanup-poster.jpg?v=20260531perf" width="405" height="720" aria-label="Storage Cleaner street interview campaign video about iPhone storage cleanup">
-                            <source src="./assets/marketing/street-interview.mp4" type="video/mp4">
-                        </video>
-                        <span class="video-chip">10-sec video</span>
-                        <figcaption>
-                            <strong>Phone full, again.</strong>
-                            <span>Somehow the screenshots multiplied. Nature is healing. Your storage is not.</span>
-                        </figcaption>
-                    </figure>
-                    <figure class="campaign-card">
-                        <video controls muted playsinline preload="none" poster="./assets/marketing/review-cleanup-poster.jpg?v=20260531perf" width="405" height="720" aria-label="Storage Cleaner review-first campaign video showing the app on a phone">
-                            <source src="./assets/marketing/demo-review.mp4#t=8" type="video/mp4">
-                        </video>
-                        <span class="video-chip">10-sec video</span>
-                        <figcaption>
-                            <strong>Review first.</strong>
-                            <span>Still the point: see the clutter, make the call, keep the good stuff.</span>
-                        </figcaption>
-                    </figure>
-                </div>
-            </div>
-        </section>
-
-        <section id="proof">
-            <div class="page-shell">
-                <div class="section-header centered">
-                    <div class="section-label">Product Proof</div>
-                    <h2>See what you can clean before you commit.</h2>
-                    <p class="section-copy">
-                        This is not a generic cleaner landing page. It is a real iPhone utility built to help
-                        you understand your storage, review suggestions safely, and reclaim space with confidence.
-                    </p>
-                </div>
-
-                <div class="proof-grid">
-                    <article class="shot-card">
-                        <img src="./assets/screenshots/dashboard-dark-web.jpg?v=20260531perf" alt="Storage Cleaner iPhone storage cleanup dashboard with category cards" width="414" height="900" loading="eager" decoding="async">
-                        <h3>See where your storage is going.</h3>
-                        <p>Start with a clear dashboard that prioritizes videos, photos, and contacts so the next cleanup step is obvious.</p>
-                    </article>
-
-                    <div class="proof-stack">
-                        <article class="shot-card">
-                            <img src="./assets/screenshots/photos-dark-web.jpg?v=20260531perf" alt="Storage Cleaner duplicate photo and similar photo review screen on iPhone" width="414" height="900" loading="lazy" decoding="async">
-                            <h3>Review photo cleanup by category.</h3>
-                            <p>Similar Photos, low-sharpness photos, and other cleanup categories are separated into review-first flows.</p>
-                        </article>
-
-                        <article class="shot-card">
-                            <img src="./assets/screenshots/videos-dark-web.jpg?v=20260531perf" alt="Storage Cleaner large video cleanup and compression review screen" width="414" height="900" loading="lazy" decoding="async">
-                            <h3>Large videos stay under control.</h3>
-                            <p>Review video storage and compression opportunities before replacing an original.</p>
-                        </article>
-
-                        <article class="shot-card">
-                            <img src="./assets/screenshots/contacts-dark-web.jpg?v=20260531perf" alt="Storage Cleaner duplicate contacts cleanup review screen on iPhone" width="414" height="900" loading="lazy" decoding="async">
-                            <h3>Contacts cleanup stays separate.</h3>
-                            <p>Duplicate and incomplete contacts are reviewed only when you choose to use that flow.</p>
-                        </article>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <section>
-            <div class="page-shell">
-                <div class="section-header centered">
-                    <div class="section-label">Why People Download</div>
-                    <h2>Running out of space is frustrating. Cleaning it should not be.</h2>
-                    <p class="section-copy">
-                        Most iPhone users do not need more clutter. They need clarity, confidence, and a way to
-                        clean up without worrying about deleting the wrong memory.
-                    </p>
-                </div>
-
-                <div class="pain-grid">
-                    <article class="glass-card">
-                        <div class="card-kicker">01</div>
-                        <strong>Your storage fills up before you know what is causing it.</strong>
-                        <p>A better cleanup flow starts by showing where space is going instead of throwing a random “clean now” button at you.</p>
-                    </article>
-                    <article class="glass-card">
-                        <div class="card-kicker">02</div>
-                        <strong>Your photo library is full of duplicates, bursts, screenshots, and almost-identical shots.</strong>
-                        <p>The real work is not finding clutter. It is reviewing it quickly enough that cleanup actually happens.</p>
-                    </article>
-                    <article class="glass-card">
-                        <div class="card-kicker">03</div>
-                        <strong>You want more space, but you do not want to make a mistake.</strong>
-                        <p>StorageCleaner is designed around review first, so you stay in control of what gets removed.</p>
-                    </article>
-                </div>
-            </div>
-        </section>
-
-        <section>
-            <div class="page-shell">
-                <div class="section-header">
-                    <div class="section-label">How It Works</div>
-                    <h2>Understand, review, reclaim.</h2>
-                    <p class="section-copy">
-                        The product flow is simple on purpose. It gives users a fast path to space savings without
-                        pushing them into automatic or destructive cleanup.
-                    </p>
-                </div>
-
-                <div class="steps-grid">
-                    <article class="step-card">
-                        <div class="card-kicker">1</div>
-                        <strong>Scan your library and storage.</strong>
-                        <p>See your storage dashboard, category breakdowns, and cleanup opportunities in one place.</p>
-                    </article>
-                    <article class="step-card">
-                        <div class="card-kicker">2</div>
-                        <strong>Review grouped suggestions.</strong>
-                        <p>Check duplicates, similar photos, screenshots, blurry shots, and large videos before you decide what to remove.</p>
-                    </article>
-                    <article class="step-card">
-                        <div class="card-kicker">3</div>
-                        <strong>Keep what matters and free the rest.</strong>
-                        <p>Use StorageCleaner as a decision tool, not a black box. You stay responsible for the final action.</p>
-                    </article>
-                </div>
-            </div>
-        </section>
-
-        <section class="difference">
-            <div class="page-shell">
-                <div class="difference-lead">
-                    <div class="section-header">
-                        <div class="section-label">Why It Feels Different</div>
-                        <h2>Built like a serious iPhone utility, not a cloud-first cleaner.</h2>
-                        <p class="section-copy">
-                            Generic cleaner apps often feel like a mix of aggressive upsells, vague AI claims, and
-                            too much trust asked too early. StorageCleaner should feel more native, more measured,
-                            and more respectful of what is actually on your phone.
-                        </p>
-                    </div>
-
-                    <aside class="quote-card">
-                        <strong>The core differentiator</strong>
-                        <p>
-                            On-device AI means your photos do not need to be uploaded to a remote server just to
-                            group similar shots or prepare cleanup suggestions. The app works on your iPhone, keeps your
-                            library local, and lets you review results before anything changes.
-                        </p>
-                    </aside>
-                </div>
-
-                <div class="difference-grid">
-                    <article class="glass-card">
-                        <div class="card-kicker">AI</div>
-                        <strong>On-device AI that does something useful.</strong>
-                        <p>Duplicate review, similar-photo grouping, interrupted-scan recovery, and video cleanup are part of the product story, not decorative marketing language.</p>
-                    </article>
-                    <article class="glass-card">
-                        <div class="card-kicker">Safe</div>
-                        <strong>Review-first by default.</strong>
-                        <p>The app helps you make decisions faster without pretending it should make them for you.</p>
-                    </article>
-                    <article class="glass-card">
-                        <div class="card-kicker">Private</div>
-                        <strong>No cloud upload required for core AI cleanup flows.</strong>
-                        <p>Your photo library, videos, and contacts stay on your device while the app analyzes what can be reviewed.</p>
-                    </article>
-                    <article class="glass-card">
-                        <div class="card-kicker">Native</div>
-                        <strong>Designed to feel at home on iPhone.</strong>
-                        <p>Clear hierarchy, calm visuals, and direct language make the product feel trustworthy before you ever install it.</p>
-                    </article>
-                </div>
-            </div>
-        </section>
-
-        <section>
-            <div class="page-shell trust-panel">
-                <div class="section-header">
-                    <div class="section-label">Privacy, Permissions, Safety</div>
-                    <h2>Private by design. Safe by default.</h2>
-                    <p class="section-copy">
-                        Cleaner apps can feel risky. This section should remove that tension before a user ever taps
-                        download by clearly explaining what the app accesses, why it needs it, and what it will never do.
-                    </p>
-                </div>
-
-                <div class="trust-actions">
-                    <button class="button button-secondary" type="button" data-dialog-open="safety-dialog">
-                        Review safety model
-                    </button>
-                    <button
-                        class="button button-quiet"
-                        type="button"
-                        popovertarget="permissions-popover"
-                        data-popover-toggle="permissions-popover"
-                    >
-                        Permission details
-                    </button>
-                </div>
-
-                <div class="native-popover" id="permissions-popover" popover="auto" aria-labelledby="permissions-popover-title">
-                    <h3 id="permissions-popover-title">Permissions stay task-specific.</h3>
-                    <p>StorageCleaner can still be useful before every permission is granted.</p>
-                    <ul>
-                        <li>Photos access powers photo, screenshot, and video review.</li>
-                        <li>Contacts access is requested only for contacts cleanup.</li>
-                        <li>Gmail Cleanup is not available in the current public release.</li>
-                        <li>You can revoke permissions later in iOS Settings.</li>
-                    </ul>
-                </div>
-
-                <div class="trust-grid">
-                    <article class="glass-card gmail-card" id="gmail-cleanup">
-                        <strong>Gmail Cleanup — not currently available</strong>
-                        <code>https://www.googleapis.com/auth/gmail.modify</code>
-                        <p>
-                            Gmail Cleanup is disabled in the current public release. In builds where this optional feature is enabled, it uses Gmail message metadata—such as sender,
-                            subject, date, labels, and estimated size—to show promotions, spam, large messages, and old
-                            unread mail for your review. It does not request message bodies or download attachments.
-                        </p>
-                        <p>
-                            Google groups Gmail Trash and Undo access inside <code>gmail.modify</code>, so its consent
-                            screen also mentions reading, writing, and sending. StorageCleaner never composes or sends
-                            email. It moves only messages you confirm to Gmail Trash, never permanently deletes them,
-                            and offers Undo.
-                        </p>
-                        <span class="gmail-detail">
-                            Your iPhone communicates directly with Google's Gmail API. MesikaLabs does not receive or
-                            store Gmail content, metadata, OAuth tokens, or account addresses.
-                        </span>
-                    </article>
-                    <article class="glass-card">
-                        <strong>Photos permission</strong>
-                        <p>Used to analyze your library, group duplicates and similar shots, detect screenshots, and prepare cleanup suggestions on-device.</p>
-                    </article>
-                    <article class="glass-card">
-                        <strong>Contacts permission</strong>
-                        <p>Only needed if you choose to use contacts cleanup. You do not need to grant it for photo and storage features.</p>
-                    </article>
-                    <article class="glass-card">
-                        <strong>Deletion safety</strong>
-                        <p>Nothing is removed automatically. Every cleanup suggestion is reviewed first, and deleted Photos items move through Apple's Recently Deleted flow.</p>
-                    </article>
-                    <article class="glass-card">
-                        <strong>Privacy model</strong>
-                        <p>All AI and media analysis happens on-device. No media uploads, no advertising, no cross-app tracking, and no account required to get started.</p>
-                    </article>
-                </div>
-
-                <div class="meta-grid">
-                    <article class="meta-card">
-                        <strong>Supported devices</strong>
-                        <p>iPhone only. Requires iOS 17 or later.</p>
-                    </article>
-                    <article class="meta-card">
-                        <strong>Start free</strong>
-                        <p>Download free and review your cleanup suggestions. Free cleanup allowances are limited; Premium is available through monthly or yearly subscriptions.</p>
-                    </article>
-                    <article class="meta-card">
-                        <strong>Why that matters</strong>
-                        <p>See what is worth cleaning before choosing Premium. The app shows the subscription price and terms before you confirm.</p>
-                    </article>
-                    <article class="meta-card">
-                        <strong>Need help?</strong>
-                        <p><a class="trust-link" href="./support/">Visit support</a> or review the <a class="trust-link" href="./privacy/">privacy policy</a>.</p>
-                    </article>
-                </div>
-            </div>
-        </section>
-
-        <section>
-            <div class="page-shell">
-                <div class="section-header centered">
-                    <div class="section-label">Free &amp; Premium</div>
-                    <h2>Find what you can clear. Start free.</h2>
-                    <p class="section-copy">
-                        Review duplicate photos and video cleanup suggestions on your iPhone. Try the limited free cleanup allowance,
-                        then choose a monthly or yearly Premium subscription for continued cleanup.
-                    </p>
-                </div>
-
-                <div class="pricing-grid">
-                    <article class="pricing-card featured">
-                        <div class="pricing-badge">No account needed</div>
-                        <div class="plan-name">Start with Free</div>
-                        <div class="plan-price">Free</div>
-                        <div class="plan-period">Free download · In-app purchases</div>
-                        <ul class="plan-list">
-                            <li>Dashboard scans and cleanup review</li>
-                            <li>A limited free cleanup allowance</li>
-                            <li>Monthly or yearly Premium for continued cleanup</li>
-                            <li>You review and confirm what to remove</li>
-                        </ul>
-                        <a class="button button-primary" href="https://apps.apple.com/us/app/storagecleaner-safe-clean/id6761749597">Try StorageCleaner Free</a>
-                    </article>
-                </div>
-
-                <p class="pricing-footnote">
-                    Premium subscriptions renew automatically unless cancelled. Prices and available plans are shown in the app
-                    for your App Store region. Manage or cancel your subscription in Apple Settings.
-                </p>
-            </div>
-        </section>
-
-        <section class="faq">
-            <div class="page-shell">
-                <div class="section-header centered">
-                    <div class="section-label">FAQ</div>
-                    <h2>Questions users ask before they download.</h2>
-                    <p class="section-copy">
-                        How cleanup, privacy, and the free tier work.
-                    </p>
-                </div>
-
-                <div class="faq-list">
-                    <details>
-                        <summary>Does StorageCleaner upload my photos or contacts?</summary>
-                        <div class="faq-answer">
-                            No. The landing page and product positioning are built around on-device AI processing. Your library stays on your iPhone rather than being uploaded to a cloud service for analysis.
-                        </div>
-                    </details>
-
-                    <details>
-                        <summary>Will the app delete anything automatically?</summary>
-                        <div class="faq-answer">
-                            No. StorageCleaner follows a review-before-delete workflow. You scan, inspect the results, and decide what to remove.
-                        </div>
-                    </details>
-
-                    <details>
-                        <summary>Why do I still need to empty Recently Deleted?</summary>
-                        <div class="faq-answer">
-                            iOS keeps deleted photos and videos in Photos &gt; Recently Deleted for a recovery period. To finish freeing space, open Photos &gt; Recently Deleted, choose Select, then Delete All.
-                        </div>
-                    </details>
-
-                    <details>
-                        <summary>What can I do for free?</summary>
-                        <div class="faq-answer">
-                            You can download the app, scan and review cleanup suggestions, and try a limited free cleanup allowance. Continued cleanup may require Premium; the app explains the limit before asking you to upgrade.
-                        </div>
-                    </details>
-
-                    <details>
-                        <summary>Do I need to buy anything to use the app right now?</summary>
-                        <div class="faq-answer">
-                            No purchase is needed to download the app and start reviewing your storage. Free cleanup allowances are limited. A monthly or yearly Premium subscription is available for continued cleanup.
-                        </div>
-                    </details>
-
-                    <details>
-                        <summary>Why does the app need Photos and Contacts permissions?</summary>
-                        <div class="faq-answer">
-                            Photos access powers storage analysis, duplicate and similar-photo review, screenshot cleanup, blurry photo detection, and video workflows. Contacts access is only needed if you choose to use contacts cleanup.
-                        </div>
-                    </details>
-
-                    <details>
-                        <summary>Which devices are supported?</summary>
-                        <div class="faq-answer">
-                            StorageCleaner is built for iPhone and currently requires iOS 17 or later.
-                        </div>
-                    </details>
-
-                    <details>
-                        <summary>Do I need an account to use it?</summary>
-                        <div class="faq-answer">
-                            No account is required to get started.
-                        </div>
-                    </details>
-                </div>
-            </div>
-        </section>
-
-        <section>
-            <div class="page-shell resource-panel">
-                <div class="resource-lead">
-                    <div class="section-label">Learn More</div>
-                    <h2>Cleanup guidance without the panic.</h2>
-                    <p>
-                        The blog and support pages should answer the practical stuff: what to review first,
-                        how permissions work, and how to free storage without trusting a mystery button with your camera roll.
-                    </p>
-                </div>
-                <div class="resource-list" aria-label="StorageCleaner resources">
-                    <a class="resource-card" href="./blog/iphone-storage-full-again/">
-                        <span>Latest blog</span>
-                        <strong>Your iPhone Storage Is Full Again. Stunning. Truly Shocking.</strong>
-                        <p>A practical guide to duplicates, screenshots, and giant videos without panic-deleting the good stuff.</p>
-                    </a>
-                    <a class="resource-card" href="./blog/">
-                        <span>Blog index</span>
-                        <strong>iPhone storage cleanup notes</strong>
-                        <p>Future posts will live here, so the site has a clear place for SEO content and product education.</p>
-                    </a>
-                    <a class="resource-card" href="./support/">
-                        <span>Support</span>
-                        <strong>Permissions, troubleshooting, and safety details</strong>
-                        <p>Direct support guidance for Photos access, Contacts access, interrupted scans, Recently Deleted, and more.</p>
-                    </a>
-                </div>
-            </div>
-        </section>
-
-        <section class="final-cta">
-            <div class="page-shell">
-                <div class="cta-panel">
-                    <div class="section-label">Final Step</div>
-                    <h2>Make space for what matters.</h2>
-                    <p>
-                        Try StorageCleaner for free, see what your iPhone is holding onto, and decide from there.
-                        It is designed to feel safe before it feels powerful: on-device AI, no cloud uploads, no account required, review before delete.
-                    </p>
-                    <div class="button-row">
-                        <a class="button button-primary" href="https://apps.apple.com/us/app/storagecleaner-safe-clean/id6761749597">Download Free on the App Store</a>
-                        <a class="button button-quiet" href="./privacy/">Read the privacy policy</a>
-                    </div>
-                </div>
-            </div>
-        </section>
-    </main>
-
-    <dialog class="native-dialog" id="safety-dialog" aria-labelledby="safety-dialog-title" aria-describedby="safety-dialog-summary" closedby="any">
-        <div class="native-dialog-shell">
-            <h2 id="safety-dialog-title">StorageCleaner safety model</h2>
-            <p id="safety-dialog-summary">
-                The product is designed around review-first cleanup, local processing, and reversible photo deletion behavior.
+        <div class="convert">
+          <p class="platform">iPhone · iOS 17.6 or later · Optional Premium</p>
+          <div class="actions">
+            <a class="cta" href="https://apps.apple.com/us/app/storagecleaner-safe-clean/id6761749597"
+              ><span dir="ltr">App Store ↗</span></a
+            ><a class="secondary" href="#proof">View screens</a>
+          </div>
+        </div>
+      </div>
+      <section class="proof" id="proof">
+        <div class="bound">
+          <div class="heading" id="campaign-title">
+            <h2 id="screens-title">What takes up space?</h2>
+            <p>
+              These examples show one library. Your results depend on the files you choose to share with the app.
             </p>
-            <ul>
-                <li>AI analysis runs on-device for core cleanup flows.</li>
-                <li>Cleanup suggestions are grouped for review before deletion or compression.</li>
-                <li>Photos and videos removed from the library still pass through Apple's Recently Deleted recovery flow.</li>
-                <li>No account is required to start scanning and reviewing storage opportunities.</li>
-            </ul>
-            <form method="dialog" class="button-row">
-                <button class="button button-primary" value="confirmed" type="submit">Got it</button>
-                <a class="button button-secondary" href="./privacy/">Read privacy policy</a>
-            </form>
+          </div>
+          <div class="gallery">
+            <div>
+              <a href="/assets/showroom/clean4-full.webp"
+                ><img
+                  class=""
+                  src="/assets/showroom/clean4.avif"
+                  width="1320"
+                  height="2868"
+                  alt="Exact duplicates"
+                  loading="lazy"
+                  decoding="async"
+                /><span>Exact duplicates ↗</span></a
+              >
+            </div>
+            <div>
+              <a href="/assets/showroom/clean3-full.webp"
+                ><img
+                  class=""
+                  src="/assets/showroom/clean3.avif"
+                  width="1320"
+                  height="2868"
+                  alt="Compare photos"
+                  loading="lazy"
+                  decoding="async"
+                /><span>Compare photos ↗</span></a
+              >
+            </div>
+            <div>
+              <a href="/assets/showroom/clean6-full.webp"
+                ><img
+                  class=""
+                  src="/assets/showroom/clean6.avif"
+                  width="1320"
+                  height="2868"
+                  alt="Review large videos"
+                  loading="lazy"
+                  decoding="async"
+                /><span>Review large videos ↗</span></a
+              >
+            </div>
+            <div>
+              <a href="/assets/showroom/clean7-full.webp"
+                ><img
+                  class=""
+                  src="/assets/showroom/clean7.avif"
+                  width="1320"
+                  height="2868"
+                  alt="Review contacts"
+                  loading="lazy"
+                  decoding="async"
+                /><span>Review contacts ↗</span></a
+              >
+            </div>
+            <div>
+              <a href="/assets/showroom/clean1-full.webp"
+                ><img
+                  class=""
+                  src="/assets/showroom/clean1.avif"
+                  width="1320"
+                  height="2868"
+                  alt="Storage overview"
+                  loading="lazy"
+                  decoding="async"
+                /><span>Storage overview ↗</span></a
+              >
+            </div>
+          </div>
         </div>
-    </dialog>
-
-    <footer class="footer">
-        <div class="footer-links">
-            <a href="./blog/">Blog</a>
-            <a href="./support/">Support</a>
-            <a href="./privacy/">Privacy Policy</a>
-            <a href="./terms/">Terms of Service</a>
-            <a href="mailto:storagecleaner@mesikalabs.com">Contact</a>
+      </section>
+      <section class="bound answers" id="faq">
+        <h2 id="capture-title">Before you start</h2>
+        <div id="capture">
+          <details id="safety-dialog">
+            <summary id="safety-dialog-title">Can I undo a deletion?</summary>
+            <p id="safety-dialog-summary">
+              Review each suggestion before confirming. Photos usually moves deleted items to Recently Deleted,
+              where they can still take up space until permanently removed.
+            </p>
+          </details>
+          <details id="permissions-popover">
+            <summary id="permissions-popover-title">Which permissions do I need?</summary>
+            <p id="permissions-popover-summary">
+              Photo analysis runs on your iPhone. Limited access restricts analysis to selected photos. Contacts
+              access is separate and only needed for contacts cleanup.
+            </p>
+          </details>
+          <details id="privacy">
+            <summary id="privacy-title">What does Premium include?</summary>
+            <p id="privacy-summary">
+              You can try cleanup for free without an account. Optional auto-renewing subscriptions cover continued
+              cleanup, video compression and contacts cleanup beyond the free tier.
+            </p>
+          </details>
+          <details id="gmail-cleanup">
+            <summary>Is Gmail Cleanup available?</summary>
+            <div lang="en" dir="ltr">
+              <strong>Gmail Cleanup — not currently available</strong>
+              <code>https://www.googleapis.com/auth/gmail.modify</code>
+              <p>
+                Gmail Cleanup is disabled in the current public release. In builds where this optional feature is
+                enabled, it uses Gmail message metadata—such as sender, subject, date, labels, and estimated
+                size—to show promotions, spam, large messages, and old unread mail for your review. It does not
+                request message bodies or download attachments.
+              </p>
+              <p>
+                Google groups Gmail Trash and Undo access inside <code>gmail.modify</code>, so its consent screen
+                also mentions reading, writing, and sending. StorageCleaner never composes or sends email. It moves
+                only messages you confirm to Gmail Trash, never permanently deletes them, and offers Undo.
+              </p>
+              <span class="gmail-detail">
+                Your iPhone communicates directly with Google's Gmail API. MesikaLabs does not receive or store
+                Gmail content, metadata, OAuth tokens, or account addresses.
+              </span>
+            </div>
+          </details>
+          <a class="editorial" href="/blog/iphone-storage-full-again/">How to make room on your iPhone ↗</a>
         </div>
-        <span>&copy; 2026 StorageCleaner. All rights reserved.</span>
+      </section>
+    </main>
+    <footer>
+      <div class="bound">
+        <bdi>Storage Cleaner</bdi
+        ><a dir="ltr" href="mailto:storagecleaner@mesikalabs.com">storagecleaner@mesikalabs.com</a>
+        <nav aria-label="Footer">
+          <a class="" href="/blog/">Blog</a><a class="" href="/support/">Support</a
+          ><a class="" href="/privacy/">Privacy</a><a class="" href="/terms/">Terms</a>
+        </nav>
+      </div>
     </footer>
-
-    <a class="mobile-download" href="https://apps.apple.com/us/app/storagecleaner-safe-clean/id6761749597">
-        <div>
-            <strong>Download StorageCleaner</strong>
-            <span>Free to start. Review before delete.</span>
-        </div>
-        <span class="button button-primary">App Store</span>
-    </a>
-
-    <script>
-        (() => {
-            const supportsDialog = "HTMLDialogElement" in window && "showModal" in HTMLDialogElement.prototype;
-            const supportsPopover = "popover" in HTMLElement.prototype;
-
-            document.querySelectorAll("[data-dialog-open]").forEach((button) => {
-                const dialog = document.getElementById(button.dataset.dialogOpen);
-
-                if (!dialog) {
-                    return;
-                }
-
-                button.addEventListener("click", () => {
-                    if (supportsDialog) {
-                        dialog.showModal();
-                    } else {
-                        dialog.setAttribute("data-dialog-open", "true");
-                        dialog.setAttribute("open", "");
-                    }
-                });
-
-                dialog.addEventListener("click", (event) => {
-                    if (event.target === dialog) {
-                        if (supportsDialog) {
-                            dialog.close();
-                        } else {
-                            dialog.removeAttribute("data-dialog-open");
-                            dialog.removeAttribute("open");
-                        }
-                    }
-                });
-            });
-
-            if (!supportsPopover) {
-                document.querySelectorAll("[data-popover-toggle]").forEach((button) => {
-                    const popover = document.getElementById(button.dataset.popoverToggle);
-
-                    if (!popover) {
-                        return;
-                    }
-
-                    button.setAttribute("aria-expanded", "false");
-
-                    button.addEventListener("click", (event) => {
-                        event.preventDefault();
-                        const isOpen = popover.dataset.popoverOpen === "true";
-                        popover.dataset.popoverOpen = isOpen ? "false" : "true";
-                        button.setAttribute("aria-expanded", String(!isOpen));
-                    });
-                });
-
-                document.addEventListener("click", (event) => {
-                    document.querySelectorAll("[popover][data-popover-open='true']").forEach((popover) => {
-                        const toggle = document.querySelector(`[data-popover-toggle="${popover.id}"]`);
-
-                        if (popover.contains(event.target) || toggle?.contains(event.target)) {
-                            return;
-                        }
-
-                        popover.dataset.popoverOpen = "false";
-                        toggle?.setAttribute("aria-expanded", "false");
-                    });
-                });
-
-                document.addEventListener("keydown", (event) => {
-                    if (event.key !== "Escape") {
-                        return;
-                    }
-
-                    document.querySelectorAll("[popover][data-popover-open='true']").forEach((popover) => {
-                        const toggle = document.querySelector(`[data-popover-toggle="${popover.id}"]`);
-                        popover.dataset.popoverOpen = "false";
-                        toggle?.setAttribute("aria-expanded", "false");
-                    });
-                });
-            }
-        })();
-    </script>
-</body>
+  </body>
 </html>
