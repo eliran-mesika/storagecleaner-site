@@ -33,7 +33,7 @@ body {
   background: var(--bg);
   color: var(--ink);
   font:
-    17px/1.5 Rubik,
+    1.0625rem/1.5 Rubik,
     system-ui,
     sans-serif;
 }
@@ -133,7 +133,7 @@ header {
 nav {
   gap: 26px;
   font-weight: 680;
-  font-size: 16px;
+  font-size: 1rem;
 }
 nav a,
 .brand,
@@ -150,7 +150,7 @@ nav a,
 }
 .brand {
   gap: 8px;
-  font-size: 23px;
+  font-size: 1.4375rem;
   font-weight: 830;
 }
 .brand svg {
@@ -183,14 +183,14 @@ nav a,
 }
 .product {
   gap: 13px;
-  font-size: 24px;
+  font-size: 1.5rem;
   font-weight: 790;
 }
 .product img {
   border-radius: 23%;
 }
 h1 {
-  font-size: 74px;
+  font-size: 4.625rem;
   line-height: 1.01;
   font-weight: 850;
   margin: 28px 0 20px;
@@ -206,16 +206,16 @@ h1:lang(he) {
 .auratv h1:lang(en) {
   font-family: Georgia, serif;
   font-weight: bold;
-  font-size: 82px;
+  font-size: 5.125rem;
 }
 .storagecleaner h1 {
-  font-size: 62px;
+  font-size: 3.875rem;
 }
 .auratv h1:lang(en) span {
   font-style: italic;
 }
 .lead {
-  font-size: 21px;
+  font-size: 1.3125rem;
   line-height: 1.45;
   color: var(--quiet);
   max-width: 39ch;
@@ -225,7 +225,7 @@ h1:lang(he) {
   padding: 29px 0 36px;
 }
 .platform {
-  font-size: 15px;
+  font-size: 0.9375rem;
   font-weight: 680;
   margin-bottom: 13px;
 }
@@ -241,7 +241,7 @@ h1:lang(he) {
   color: var(--button);
   background: var(--ink);
   border-radius: 10px;
-  font-size: 19px;
+  font-size: 1.1875rem;
   font-weight: 750;
   padding-inline: 28px;
 }
@@ -265,7 +265,7 @@ h1:lang(he) {
 .secondary,
 .guide {
   font-weight: 680;
-  font-size: 15px;
+  font-size: 0.9375rem;
   padding-inline: 10px;
 }
 .guide {
@@ -401,7 +401,7 @@ figcaption {
   text-align: center;
   font-weight: 750;
   margin-top: 11px;
-  font-size: 17px;
+  font-size: 1.0625rem;
 }
 .selector {
   grid-row: 2;
@@ -459,12 +459,12 @@ figcaption {
   gap: 20px;
 }
 h2 {
-  font-size: 42px;
+  font-size: 2.625rem;
   line-height: 1.11;
   text-wrap: balance;
 }
 .heading p {
-  font-size: 19px;
+  font-size: 1.1875rem;
   max-width: 52ch;
 }
 .gallery {
@@ -473,7 +473,7 @@ h2 {
   grid-template-columns: repeat(6, minmax(0, 1fr));
   margin-top: 48px;
   text-align: center;
-  font-size: 15px;
+  font-size: 0.9375rem;
   font-weight: 700;
 }
 .storagecleaner .gallery {
@@ -514,7 +514,7 @@ summary {
   font-weight: 700;
   cursor: pointer;
   padding: 18px 0;
-  font-size: 19px;
+  font-size: 1.1875rem;
 }
 details p,
 details div {
@@ -531,7 +531,7 @@ footer .bound {
   gap: 16px;
   flex-wrap: wrap;
   padding-block: 30px;
-  font-size: 15px;
+  font-size: 0.9375rem;
 }
 footer bdi {
   font-weight: 750;
@@ -539,16 +539,16 @@ footer bdi {
 @media (max-width: 1230px) {
   h1,
   .auratv h1:lang(en) {
-    font-size: 60px;
+    font-size: 3.75rem;
   }
   .storagecleaner h1 {
-    font-size: 49px;
+    font-size: 3.0625rem;
   }
   .art {
     height: 430px;
   }
   .lead {
-    font-size: 19px;
+    font-size: 1.1875rem;
   }
   .pureshot .art .left {
     transform: translateX(-76%) rotate(-7deg);
@@ -560,20 +560,20 @@ footer bdi {
 @media (max-width: 1000px) {
   h1,
   .auratv h1:lang(en) {
-    font-size: 47px;
+    font-size: 2.9375rem;
   }
   .storagecleaner h1 {
-    font-size: 39px;
+    font-size: 2.4375rem;
   }
   .art {
     height: 348px;
   }
   .cta {
     padding-inline: 17px;
-    font-size: 16px;
+    font-size: 1rem;
   }
   .lead {
-    font-size: 18px;
+    font-size: 1.125rem;
   }
   .auratv .phone {
     right: 7%;
@@ -595,7 +595,7 @@ footer bdi {
     grid-template-columns: 39% 57%;
   }
   h2 {
-    font-size: 33px;
+    font-size: 2.0625rem;
   }
 }
 @media (max-width: 780px) {
@@ -603,7 +603,7 @@ footer bdi {
     height: 62px;
   }
   .brand {
-    font-size: 18px;
+    font-size: 1.125rem;
     gap: 6px;
   }
   .brand svg {
@@ -611,7 +611,7 @@ footer bdi {
   }
   nav {
     gap: 15px;
-    font-size: 14px;
+    font-size: 0.875rem;
   }
   .locale {
     padding-inline-start: 12px;
@@ -630,7 +630,7 @@ footer bdi {
     padding-top: 0;
   }
   .product {
-    font-size: 18px;
+    font-size: 1.125rem;
     gap: 9px;
   }
   .product img {
@@ -639,11 +639,11 @@ footer bdi {
   }
   h1,
   .auratv h1:lang(en) {
-    font-size: 48px;
+    font-size: 3rem;
     margin: 15px 0 11px;
   }
   .storagecleaner h1 {
-    font-size: 39px;
+    font-size: 2.4375rem;
   }
   .showcase,
   .wall {
@@ -654,7 +654,7 @@ footer bdi {
     max-height: 300px;
   }
   .lead {
-    font-size: 17px;
+    font-size: 1.0625rem;
     line-height: 1.38;
     max-width: none;
   }
@@ -689,11 +689,11 @@ footer bdi {
   .cta {
     min-height: 50px;
     flex: auto;
-    font-size: 17px;
+    font-size: 1.0625rem;
     padding-inline: 10px;
   }
   .platform {
-    font-size: 14px;
+    font-size: 0.875rem;
     margin-bottom: 10px;
   }
   .guide {
@@ -702,7 +702,7 @@ footer bdi {
   }
   figcaption {
     margin-top: 7px;
-    font-size: 16px;
+    font-size: 1rem;
   }
   .selector {
     margin: 0;
@@ -721,7 +721,7 @@ footer bdi {
     margin-bottom: 16px;
   }
   .heading p {
-    font-size: 17px;
+    font-size: 1.0625rem;
   }
   .gallery,
   .storagecleaner .gallery,
@@ -729,7 +729,7 @@ footer bdi {
     grid-template-columns: repeat(3, 1fr);
     gap: 22px 12px;
     margin-top: 28px;
-    font-size: 14px;
+    font-size: 0.875rem;
   }
   footer nav {
     width: 100%;
@@ -754,10 +754,10 @@ footer bdi {
   }
   h1,
   .auratv h1:lang(en) {
-    font-size: 43px;
+    font-size: 2.6875rem;
   }
   .storagecleaner h1 {
-    font-size: 35px;
+    font-size: 2.1875rem;
   }
   header nav {
     gap: 12px;
@@ -768,35 +768,35 @@ footer bdi {
 }
 @media (max-width: 370px) {
   .brand {
-    font-size: 16px;
+    font-size: 1rem;
   }
   .brand svg {
     width: 24px;
   }
   header nav {
     gap: 10px;
-    font-size: 13px;
+    font-size: 0.8125rem;
   }
   h1,
   .auratv h1:lang(en) {
-    font-size: 37px;
+    font-size: 2.3125rem;
   }
   .storagecleaner h1 {
-    font-size: 30px;
+    font-size: 1.875rem;
   }
   .art {
     height: 237px;
   }
   .lead {
-    font-size: 16px;
+    font-size: 1rem;
   }
   .cta,
   .secondary,
   .guide {
-    font-size: 14px;
+    font-size: 0.875rem;
   }
   .platform {
-    font-size: 13px;
+    font-size: 0.8125rem;
   }
   .gallery,
   .storagecleaner .gallery {

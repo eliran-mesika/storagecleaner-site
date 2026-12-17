@@ -57,9 +57,10 @@
     <link rel="alternate" hreflang="en" href="https://storagecleaner.mesikalabs.com/" />
     <link rel="alternate" hreflang="he" href="https://storagecleaner.mesikalabs.com/he/" />
     <link rel="alternate" hreflang="x-default" href="https://storagecleaner.mesikalabs.com/" />
-    <link rel="stylesheet" href="/assets/showroom/app.css" />
-    <script defer src="/assets/showroom/showcase.js"></script>
-    <link rel="stylesheet" href="/assets/accessibility.css">
+    <link rel="stylesheet" href="/assets/showroom/app.css?v=3" />
+    <script defer src="/assets/showroom/showcase.js?v=3"></script>
+    <link rel="stylesheet" href="/assets/accessibility.css?v=3">
+    <script defer src="/assets/preferences.js"></script>
   </head>
   <body class="storagecleaner" id="top">
     <a class="skip" href="#content">Skip to content</a>
@@ -74,6 +75,10 @@
       <nav aria-label="Main">
         <a class="wide" href="#proof">Screens</a><a class="" href="/blog/">Blog</a
         ><a class="" href="/support/">Support</a><a class="locale" hreflang="he" lang="he" href="/he/">עברית</a>
+        <button id="access-open" type="button" hidden aria-haspopup="dialog">
+          <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10.8"/><circle cx="12" cy="6.2" r="1.4" fill="currentColor" stroke="none"/><path d="M6 9l6 1 6-1m-6 1v4m-3 4 3-4 3 4"/></svg>
+          Accessibility
+        </button>
       </nav>
     </header>
     <main id="content" tabindex="-1">
@@ -82,7 +87,7 @@
           <p class="product">
             <img src="/assets/showroom/icon.webp" alt="" width="48" height="48" /><bdi>Storage Cleaner</bdi>
           </p>
-          <h1 id="hero-title">Find duplicates. <span>Keep the best.</span></h1>
+          <h1 id="hero-title"><span class="spoken">Find duplicates. Keep the best.</span><span aria-hidden="true" class="visual">Find duplicates. <span>Keep the best.</span></span></h1>
           <p class="lead">
             Compare similar photos side by side. Choose the ones to keep and review every deletion before it
             happens.

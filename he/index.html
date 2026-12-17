@@ -57,9 +57,10 @@
     <link rel="alternate" hreflang="en" href="https://storagecleaner.mesikalabs.com/" />
     <link rel="alternate" hreflang="he" href="https://storagecleaner.mesikalabs.com/he/" />
     <link rel="alternate" hreflang="x-default" href="https://storagecleaner.mesikalabs.com/" />
-    <link rel="stylesheet" href="/assets/showroom/app.css" />
-    <script defer src="/assets/showroom/showcase.js"></script>
-    <link rel="stylesheet" href="/assets/accessibility.css">
+    <link rel="stylesheet" href="/assets/showroom/app.css?v=3" />
+    <script defer src="/assets/showroom/showcase.js?v=3"></script>
+    <link rel="stylesheet" href="/assets/accessibility.css?v=3">
+    <script defer src="/assets/preferences.js"></script>
   </head>
   <body class="storagecleaner" id="top">
     <a class="skip" href="#content">דילוג לתוכן</a>
@@ -74,6 +75,10 @@
       <nav aria-label="ראשי">
         <a class="wide" href="#proof">מסכים</a><a class="" href="/blog/">בלוג</a
         ><a class="" href="/support/">תמיכה</a><a class="locale" hreflang="en" lang="en" href="/">English</a>
+        <button id="access-open" type="button" hidden aria-haspopup="dialog">
+          <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10.8"/><circle cx="12" cy="6.2" r="1.4" fill="currentColor" stroke="none"/><path d="M6 9l6 1 6-1m-6 1v4m-3 4 3-4 3 4"/></svg>
+          נגישות
+        </button>
       </nav>
     </header>
     <main id="content" tabindex="-1">
@@ -82,7 +87,7 @@
           <p class="product">
             <img src="/assets/showroom/icon.webp" alt="" width="48" height="48" /><bdi>Storage Cleaner</bdi>
           </p>
-          <h1 id="hero-title">מוצאים כפילויות. <span>בוחרים מה נשאר.</span></h1>
+          <h1 id="hero-title"><span class="spoken">מוצאים כפילויות. בוחרים מה נשאר.</span><span aria-hidden="true" class="visual">מוצאים כפילויות. <span>בוחרים מה נשאר.</span></span></h1>
           <p class="lead">משווים תמונות דומות זו לצד זו ובוחרים אילו לשמור. שום דבר לא נמחק בלי אישור.</p>
         </div>
         <section class="showcase" aria-label="מסכי האפליקציה">
