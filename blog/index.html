@@ -14,7 +14,7 @@
   <link rel="icon" href="/assets/app/icon-192.png?v=20260531perf" type="image/png">
   <link rel="apple-touch-icon" href="/assets/app/icon-192.png?v=20260531perf">
   <style>
-    :root { color-scheme: light; --bg: #f5f7fb; --ink: #0f172a; --muted: #526075; --line: #d8e0ec; --accent: #0a66ff; }
+    :root { color-scheme: light; --bg: #f5f7fb; --ink: #0f172a; --muted: #526075; --line: #d8e0ec; --accent: #0756c7; }
     * { box-sizing: border-box; }
     body { margin: 0; background: var(--bg); color: var(--ink); font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
     main, header, footer { width: min(100% - 32px, 900px); margin-inline: auto; }
@@ -34,8 +34,10 @@
     footer { padding: 42px 0; color: var(--muted); }
     @media (max-width: 640px) { h1 { font-size: 2.65rem; line-height: 1.02; } .post-card { grid-template-columns: 1fr; } }
   </style>
+  <link rel="stylesheet" href="/assets/accessibility.css">
 </head>
 <body>
+  <a class="access-skip" href="#content">Skip to content</a>
   <header>
     <a class="brand" href="../">
       <img src="/assets/app/icon-192.png?v=20260531perf" alt="" width="192" height="192">
@@ -49,7 +51,7 @@
       <a href="feed.json">Feed</a>
     </nav>
   </header>
-  <main>
+  <main id="content" tabindex="-1">
     <section class="hero">
       <p class="meta">Storage Cleaner blog</p>
       <h1>iPhone storage cleanup, minus the panic.</h1>
@@ -65,7 +67,7 @@
     </article>
   </main>
   <footer>
-    Support: <a href="mailto:storagecleaner@mesikalabs.com">storagecleaner@mesikalabs.com</a>
+    Support: <a href="mailto:storagecleaner@mesikalabs.com">storagecleaner@mesikalabs.com</a> <a class="access-link" href="/accessibility/">Accessibility statement</a>
   </footer>
 </body>
 </html>

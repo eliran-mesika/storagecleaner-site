@@ -16,7 +16,7 @@
   <link rel="icon" href="/assets/app/icon-192.png?v=20260531perf" type="image/png">
   <link rel="apple-touch-icon" href="/assets/app/icon-192.png?v=20260531perf">
   <style>
-    :root { color-scheme: light; --bg: #f5f7fb; --ink: #0f172a; --muted: #526075; --line: #d8e0ec; --accent: #0a66ff; }
+    :root { color-scheme: light; --bg: #f5f7fb; --ink: #0f172a; --muted: #526075; --line: #d8e0ec; --accent: #0756c7; }
     * { box-sizing: border-box; }
     body { margin: 0; background: var(--bg); color: var(--ink); font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
     header, article, footer { width: min(100% - 32px, 820px); margin-inline: auto; }
@@ -49,8 +49,10 @@
     "mainEntityOfPage": "https://storagecleaner.mesikalabs.com/blog/iphone-storage-full-again/"
   }
   </script>
+  <link rel="stylesheet" href="/assets/accessibility.css">
 </head>
 <body>
+  <a class="access-skip" href="#content">Skip to content</a>
   <header>
     <a class="brand" href="../../">
       <img src="/assets/app/icon-192.png?v=20260531perf" alt="" width="192" height="192">
@@ -63,6 +65,7 @@
       <a href="../../privacy/">Privacy</a>
     </nav>
   </header>
+  <main id="content" tabindex="-1">
   <article>
     <p class="meta">Storage Cleaner / May 31, 2026</p>
     <h1>Your iPhone Storage Is Full Again. Stunning. Truly Shocking.</h1>
@@ -78,8 +81,9 @@
     <h2>The useful cleanup habit.</h2>
     <p>Open Storage Cleaner, scan the obvious categories, review before deleting, and stop when the phone has enough breathing room. You do not need to become a minimalist. You just need your camera to work at dinner.</p>
   </article>
+  </main>
   <footer>
-    Support: <a href="mailto:storagecleaner@mesikalabs.com">storagecleaner@mesikalabs.com</a>
+    Support: <a href="mailto:storagecleaner@mesikalabs.com">storagecleaner@mesikalabs.com</a> <a class="access-link" href="/accessibility/">Accessibility statement</a>
   </footer>
 </body>
 </html>
